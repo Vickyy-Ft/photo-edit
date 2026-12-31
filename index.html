@@ -34,7 +34,7 @@ button:disabled{cursor:default;opacity:.42}
 .primary{background:var(--accent);border-color:var(--accent);color:#17121a;font-weight:bold;border-radius:24px;box-shadow:0 4px 0 #b83c22}
 .primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
 .primary:active:not(:disabled){box-shadow:0 1px 0 #b83c22;transform:translateY(3px)}
-main{max-width:1460px;margin:auto;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"intro stage" "setup stage" "photos stage";gap:0;min-height:calc(100vh - 72px)}
+main{max-width:none;margin:0;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"intro stage" "setup stage" "photos stage";gap:0;min-height:calc(100vh - 72px)}
 .intro,.setup,.photos-panel{min-width:0;background:var(--panel);border-right:1px solid var(--line);padding-inline:24px}
 .intro{grid-area:intro;padding-top:26px}
 .setup{grid-area:setup}
@@ -70,35 +70,36 @@ li.drop-target .slot{outline:2px dashed var(--mint);outline-offset:2px}
 .order-jump button{font-size:13px;padding:7px 10px}
 .clear-all{align-self:start;margin-top:8px;padding:4px 2px;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .clear-all:hover:not(:disabled){background:none;color:var(--accent)}
-.stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:14px;padding:26px;background:radial-gradient(#3a3750 1px,transparent 1px) 0 0/20px 20px,linear-gradient(150deg,#171623,#111019)}
-.frame{padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 70px #00000070}
+.stage{grid-area:stage;display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(16px,2.4vw,32px);background:radial-gradient(#3a3750 1px,transparent 1px) 0 0/20px 20px,linear-gradient(150deg,#171623,#111019)}
+.player{width:min(100%,1040px);display:flex;flex-direction:column;align-items:center;gap:14px;margin-inline:auto}
+.frame{width:100%;padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 70px #00000070}
 .frame-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 8px;font-size:12px;color:var(--muted)}
 .frame-dots{display:flex;gap:5px}.frame-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent)}.frame-dots i:nth-child(2){background:var(--gold)}.frame-dots i:nth-child(3){background:var(--mint)}
 #video-specs{color:var(--gold)}
-canvas{display:block;width:min(100%,820px,calc((100svh - 250px)*1.3333));height:auto;background:var(--canvas);border-radius:10px;box-shadow:inset 0 0 0 1px #00000012}
+canvas{display:block;width:min(100%,calc((100svh - 270px)*4/3));height:auto;margin-inline:auto;background:var(--canvas);border-radius:10px;box-shadow:inset 0 0 0 1px #00000012}
 .duration-control{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 10px;width:min(100%,720px)}
 .duration-control input{grid-column:1/-1;width:100%;margin:2px 0}
 .duration-control .maximum{justify-self:end;color:var(--gold)}
 .duration-control label,.export-control label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 #duration-value{color:var(--accent);font-weight:bold}
 .export-control{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,720px);font-size:13px;margin:0}
-.transport{display:flex;align-items:center;gap:12px;width:min(100%,820px);padding:10px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.transport{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
 #play{background:var(--mint);border-color:var(--mint);color:#12111a;font-weight:bold;border-radius:24px;min-width:78px}
 #play:hover:not(:disabled){background:#9cedcf;border-color:#9cedcf}
-.position-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:14px;padding:10px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.position-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;width:100%;font-size:14px;padding:10px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .position-controls label{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .position-controls input{width:100px}
 canvas.positioning{touch-action:none;cursor:move}
 .transport input{flex:1;min-width:45px}
 small{font-size:13px;white-space:nowrap}
-#status{min-height:1.5em;margin:0;text-align:center;color:var(--gold)}
+#status{width:100%;min-height:1.5em;margin:0;text-align:center;color:var(--gold)}
 #status:empty{display:none}
 #status a{color:var(--mint);font-weight:bold}
 #status button{margin-left:10px;padding:4px 12px;font-size:13px}
 .editor-hint{display:block;margin:0;color:var(--gold);font:20px/1.25 Schoolbell,cursive;white-space:normal}
 .editor-hint[hidden]{display:none}
 #upload-hint{margin:0 0 6px}
-#position-hint{text-align:center}
+#position-hint{width:100%;text-align:center}
 #duration-hint{grid-column:1/-1;margin-top:4px}
 @media(max-width:740px){
   header{padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
@@ -113,7 +114,8 @@ small{font-size:13px;white-space:nowrap}
   .intro h1{font-size:30px;margin-bottom:6px}
   .intro p{margin-bottom:10px;font-size:14px}
   .badge-row{margin-bottom:12px}
-  .stage{padding:12px 14px;gap:10px}
+  .stage{padding:12px 14px}
+  .player{width:100%;gap:10px}
   .frame{padding:6px;border-radius:14px}
   canvas{width:min(100%,calc(50svh * 4 / 3));max-width:560px;border-radius:8px}
   .transport{gap:8px;padding:8px 10px}
@@ -158,6 +160,7 @@ small{font-size:13px;white-space:nowrap}
 <div class="badge-row"><span class="badge">UP TO 50 PHOTOS</span><span class="badge b2">4:3 MOV EXPORT</span></div>
 </div>
 <section class="stage" aria-label="Preview">
+<div class="player">
 <div class="frame">
 <div class="frame-head"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><small id="video-specs">4:3 · 2000 × 1500</small></div>
 <canvas id="preview" width="960" height="720" aria-label="Photo animation preview"></canvas>
@@ -173,6 +176,7 @@ small{font-size:13px;white-space:nowrap}
 </div>
 <small class="editor-hint" id="position-hint" hidden></small>
 <p id="status" role="status"></p>
+</div>
 </section>
 <section class="photos-panel" aria-label="Photos">
 <p class="section-label"><b>01</b> Photos</p>
