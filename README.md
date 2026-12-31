@@ -1,6 +1,6 @@
-# 2026 Photo Recap — 50-Photo Editor
+# MrVicks · 2026 Photo Recap
 
-A standalone rebuild of [edit-itskiosk.com](https://edit-itskiosk.com/) that supports **2–50 photos** instead of 2–15.
+A standalone stop-motion photo recap editor by **MrVicks** — supports **2–50 photos**, all processing in the browser.
 
 ## Tech stack
 Plain HTML + CSS + vanilla JavaScript, Canvas 2D rendering, a browser-side QuickTime Photo-JPEG MOV muxer (`quicktime.js`), and a vendored HEIC decoder (`vendor/heic-to-1.6.7.js`). No build step, framework, or backend required.
@@ -12,18 +12,19 @@ Open `index.html` directly in a browser for JPEG/PNG/WebP photos. To also suppor
 npx serve .
 ```
 
-## What changed from the original
-- **Capacity raised from 15 to 50 photos**, with 50 deterministic default inset anchor positions.
-- **Timeline pacing preserved**: minimum duration scales from 1.0 s (2 photos) → 8.0 s (15 photos) → 28.0 s (50 photos), maximum ≈ 62.8 s.
-- **Scrollable photo strip/grid**, `x / 50 photos loaded` counter, drag-and-drop file upload, drag-to-reorder slots, an **Order #** box to jump a selected photo to any position (1–50), and "Clear all photos".
-- **50-photo export stays practical**: nested inset rendering capped at 6 visible levels (deeper ones are sub-pixel), adaptive frame rate (24 / 16 / 12 fps by duration), optional Compact 1280 × 960 export size, progress + cancel button, and yielding between frames.
-- Removed the original's analytics calls (`/api/usage/*`) and newsletter/email download gate so export works offline with no backend.
+## Features
+- **2–50 photos** with 50 deterministic inset anchor positions.
+- **Timeline pacing:** 1.0 s at 2 photos → 8.0 s at 15 photos → 28.0 s minimum / 62.8 s maximum at 50 photos.
+- **Photo management:** scrollable grid (horizontal strip on mobile), `x / 50 photos loaded` counter, drag-and-drop upload, drag-to-reorder slots, an **Order #** box to jump a selected photo to any position (1–50), replace, remove, and clear all.
+- **Draggable inset positioning** with Horizontal/Vertical sliders for where each photo lands.
+- **Practical 50-photo export:** nested inset drawing capped at 6 visible levels, adaptive frame rate (24 / 16 / 12 fps by duration), optional Compact 1280 × 960 export size, progress + cancel button, and yielding between frames. Downloads as `mrvicks-photo-recap-<size>.mov`.
+- **Private by design:** no analytics, no upload endpoint, no email gate — photos never leave the device.
 
 ## Files
 | File | Purpose |
 | --- | --- |
-| `index.html` | Layout, styles, and controls |
+| `index.html` | MrVicks layout, styles, and controls |
 | `editor.js` | Photo import, timeline, stop-motion renderer, positioning, and export flow |
 | `quicktime.js` | QuickTime `.mov` (Photo-JPEG) atom writer |
 | `vendor/heic-to-1.6.7.js` | HEIC/HEIF decoding |
-| `logo.png`, `*.ttf`, `2026-photo-recap-brand.jpg` | Brand assets and fonts from the reference site |
+| `*.ttf` | Local fonts (PT Mono, Schoolbell, Alte Haas Grotesk) |

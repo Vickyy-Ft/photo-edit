@@ -24,7 +24,7 @@ let transitionBoundaries = originalBoundaries;
 let duration = originalBoundaries[photoCount - 1];
 const preview = get('preview');
 const ctx = preview.getContext('2d');
-const palette = ['#aebada', '#d5bdac', '#abbcad', '#bbb5ce', '#c7b784'];
+const palette = ['#ff6b4a', '#f5c76b', '#7be0b8', '#9d8df1', '#ff9e7d'];
 const insetScale = .12;
 const transitionSteps = 12;
 const positionNudgeStrength = .95;
@@ -78,10 +78,10 @@ function photoLayer(context, index, width, height) {
   }
   const gradient = context.createLinearGradient(0, 0, width, height);
   gradient.addColorStop(0, palette[index % palette.length]);
-  gradient.addColorStop(1, '#e3e6f5');
+  gradient.addColorStop(1, '#ede7dc');
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
-  context.fillStyle = '#272929';
+  context.fillStyle = '#17121a';
   context.font = Math.round(width * .075) + 'px PTMono, monospace';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
@@ -147,7 +147,7 @@ function refresh() {
     const { x, y, width, height } = insetBounds();
     ctx.save();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#fff';
+    ctx.strokeStyle = '#ff6b4a';
     ctx.setLineDash([9, 6]);
     ctx.strokeRect(x + 2, y + 2, width - 4, height - 4);
     ctx.restore();
@@ -529,7 +529,7 @@ async function exportMovie() {
     exportURL = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = exportURL;
-    link.download = 'photo-within-photo-' + exportWidth + 'x' + exportHeight + '.mov';
+    link.download = 'mrvicks-photo-recap-' + exportWidth + 'x' + exportHeight + '.mov';
     link.textContent = 'Save MOV';
     status.replaceChildren('Ready: ' + (file.size / 1048576).toFixed(1) + ' MB · ', link);
     link.click();
