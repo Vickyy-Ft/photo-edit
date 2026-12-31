@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 Photo Recap · 50-Photo Editor</title>
+<meta name="description" content="Turn up to 50 favorite photos into a stop-motion year recap and download a MOV.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Photo Recap · 50-Photo Editor">
+<meta property="og:description" content="Turn up to 50 favorite photos into a stop-motion year recap.">
+<meta property="og:image" content="2026-photo-recap-brand.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:PTMono;src:url(PTMono-Regular.ttf);font-display:swap}
+@font-face{font-family:Schoolbell;src:url(Schoolbell-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:AlteHaas;src:url(AlteHaasGroteskBold.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#272929;--accent:#aebada;--mist:#f0f2fb;--line:#d6d9ed}
+body{margin:0;color:var(--ink);background:var(--mist);font:16px/1.5 PTMono,monospace}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--line);padding:14px clamp(16px,4vw,60px)}
+header img{display:block;width:145px;height:auto}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:24px;padding:9px 14px;cursor:pointer}
+select{border-radius:10px;padding:6px 8px;font-size:13px}
+button:hover,select:hover{background:var(--mist)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6575a3;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+.primary{background:var(--accent);border-color:var(--accent)}
+.primary:hover{background:#bec9e4}
+main{max-width:1420px;margin:auto;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"intro stage" "setup stage" "photos stage";min-height:calc(100vh - 78px)}
+.intro,.setup,.photos-panel{min-width:0;background:#fff;border-right:1px solid var(--line);padding-inline:24px}
+.intro{grid-area:intro;padding-top:24px}
+.setup{grid-area:setup}
+.photos-panel{grid-area:photos;padding-bottom:24px;display:flex;flex-direction:column;min-height:0}
+h1{font:36px/.98 AlteHaas,Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 12px}
+p{margin:0 0 16px;color:#4c5062}
+#upload{width:100%}
+#upload.drag-over{background:var(--accent);border-color:#6575a3}
+.photo-count{font-size:13px;color:#53658f;margin:8px 0 0}
+ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 4px 4px 0;list-style:none;margin:16px 0;overflow-y:auto;max-height:min(46vh,440px);scrollbar-color:#b9c1df transparent}
+.slot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:var(--mist);padding:0}
+.slot[aria-pressed=true]{outline:2px solid #6575a3;outline-offset:2px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slot span{position:absolute;left:5px;bottom:5px;background:#fff;border-radius:4px;padding:0 5px;font-size:13px}
+li[draggable=true]{cursor:grab}
+li.dragging{opacity:.45}
+li.drop-target .slot{outline:2px dashed #6575a3;outline-offset:2px}
+.order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.order button{font-size:13px;padding:7px 5px}
+.order-jump{display:grid;grid-template-columns:auto minmax(0,64px) 1fr;align-items:center;gap:8px;margin:8px 0 0;font-size:13px}
+.order-jump input{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:18px;text-align:center;background:#fff;appearance:textfield;-moz-appearance:textfield}
+.order-jump input::-webkit-outer-spin-button,.order-jump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.order-jump button{font-size:13px;padding:7px 10px}
+.clear-all{align-self:start;margin-top:8px;padding:4px 2px;border:0;background:none;font-size:13px;color:#53658f;text-decoration:underline;text-underline-offset:3px}
+.clear-all:hover{background:none;color:#272929}
+.stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:12px;padding:24px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/18px 18px}
+canvas{display:block;width:min(100%,850px,calc((100svh - 220px)*1.3333));height:auto;background:#e3e6f5;box-shadow:0 12px 40px #27292924}
+.duration-control{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 12px}
+.duration-control input{grid-column:1/-1;width:100%;margin:2px 0;accent-color:#6575a3}
+.duration-control .maximum{justify-self:end}
+.export-control{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:0 0 16px}
+.transport{display:flex;align-items:center;gap:12px;width:min(100%,850px)}
+.position-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:14px}
+.position-controls label{display:flex;align-items:center;gap:8px}
+.position-controls input{width:100px;accent-color:#6575a3}
+canvas.positioning{touch-action:none;cursor:move}
+.transport input{flex:1;min-width:45px;accent-color:#6575a3}
+small{font-size:13px;white-space:nowrap}
+#status{min-height:1.5em;margin:0;text-align:center}
+#status:empty{display:none}
+#status a{color:#405583}
+#status button{margin-left:10px;padding:4px 12px;font-size:13px}
+.editor-hint{display:block;margin:0;color:#53658f;font:20px/1.25 Schoolbell,cursive;white-space:normal}
+.editor-hint[hidden]{display:none}
+#upload-hint{margin:0 0 6px}
+#position-hint{text-align:center}
+#duration-hint{grid-column:1/-1;margin-top:4px}
+@media(max-width:740px){
+  header{padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+  header img{width:116px}
+  button,select{min-height:44px}
+  #export{white-space:nowrap;font-size:14px}
+  main{display:flex;flex-direction:column;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+  .intro,.setup,.photos-panel{border:0;padding-inline:14px}
+  .intro{padding-top:14px}
+  .intro h1{font-size:26px;margin-bottom:6px}
+  .intro p{margin-bottom:12px;font-size:14px}
+  .stage{padding:12px 14px;gap:8px}
+  canvas{width:min(100%,calc(52svh * 4 / 3));max-width:560px}
+  .transport{gap:8px}
+  .transport input,.position-controls input,.duration-control input{height:44px;margin-block:0;min-width:0;touch-action:pan-y}
+  .transport button{min-width:70px;padding-inline:8px}
+  #clock{font-size:12px}
+  .position-controls{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .position-controls:has(input:disabled){display:none}
+  .position-controls label{display:grid;gap:0}
+  .position-controls input{width:100%}
+  #position-hint{max-width:100%;white-space:normal;text-align:center;line-height:1.3}
+  #status{font-size:14px}
+  .photos-panel{padding-top:12px;padding-bottom:14px}
+  #upload{background:var(--mist)}
+  ol{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;gap:8px;padding:4px 3px 9px;margin:8px -3px 4px}
+  ol li{flex:0 0 clamp(62px,20vw,90px);scroll-snap-align:start}
+  .slot{min-height:44px}
+  .order button{font-size:13px}
+  .setup{border-top:1px solid var(--line);padding-block:12px 4px}
+}
+.site-footer{background:#fff;border-top:1px solid var(--line);padding:14px 16px max(14px,env(safe-area-inset-bottom));text-align:center;font-size:14px}
+.site-footer a{color:#405583;text-underline-offset:3px}
+#instagram-browser-dialog{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:24px;background:#fff;color:var(--ink);padding:26px 22px 22px;text-align:center;box-shadow:0 24px 80px #27292936}
+#instagram-browser-dialog::backdrop{background:#16161db0}
+#instagram-browser-dialog h2{font:clamp(24px,5vw,32px)/1.08 AlteHaas,Arial,sans-serif;margin:12px 0}
+#instagram-browser-dialog p{font-size:15px;max-width:35ch;margin:0 auto 12px}
+.instagram-browser-icon{display:inline-grid;place-items:center;width:48px;height:48px;background:var(--mist);border-radius:14px;font:24px/1 system-ui,sans-serif}
+#continue-instagram{margin-top:6px;min-height:44px}
+</style>
+</head>
+<header>
+<a href="https://itskiosk.com/"><img src="logo.png" alt="Content Kiosk" width="145" height="48"></a>
+<button class="primary" id="export" disabled>Download MOV</button>
+</header>
+<main>
+<div class="intro">
+<h1>2026 Photo Recap</h1>
+<p>Each photo shrinks into the next.</p>
+</div>
+<section class="stage" aria-label="Preview">
+<small id="video-specs">4:3 · 2000 × 1500</small>
+<canvas id="preview" width="960" height="720" aria-label="Photo animation preview"></canvas>
+<div class="transport">
+<button id="play">Play</button>
+<input type="range" id="seek" aria-label="Playback position" min="0" step="any" value="0">
+<small id="clock"></small>
+</div>
+<div class="position-controls" role="group" aria-label="Transition position">
+<label>Horizontal <input id="position-x" type="range" min="0" max="100" value="50" disabled></label>
+<label>Vertical <input id="position-y" type="range" min="0" max="100" value="50" disabled></label>
+</div>
+<small class="editor-hint" id="position-hint" hidden></small>
+<p id="status" role="status"></p>
+</section>
+<section class="photos-panel" aria-label="Photos">
+<small class="editor-hint" id="upload-hint">Start here with 2–50 photos</small>
+<button id="upload" aria-describedby="upload-hint">Upload photos</button>
+<p class="photo-count" id="photo-count">0 / 50 photos loaded</p>
+<input id="files" type="file" accept="image/*,.heic,.heif,image/heic,image/heif" multiple hidden>
+<input id="replace" type="file" accept="image/*,.heic,.heif,image/heic,image/heif" hidden>
+<ol id="slots" aria-label="Photo order"></ol>
+<div class="order-jump">
+<label for="order-number">Order #</label>
+<input id="order-number" type="number" inputmode="numeric" min="1" max="50" step="1" disabled aria-label="Move selected photo to order number">
+<button id="move-to" type="button" disabled>Move to</button>
+</div>
+<div class="order">
+<button id="earlier" disabled>Move earlier</button>
+<button id="later" disabled>Move later</button>
+<button id="change" disabled>Replace</button>
+<button id="remove" disabled>Remove photo</button>
+</div>
+<button class="clear-all" id="clear-all" disabled>Clear all photos</button>
+</section>
+<section class="setup" aria-label="Video settings">
+<div class="duration-control">
+<label for="duration">Video duration</label>
+<output id="duration-value" for="duration"></output>
+<input type="range" id="duration" aria-describedby="duration-hint" min="0" max="100" step="1" value="100">
+<small id="duration-minimum"></small><small class="maximum" id="duration-maximum"></small>
+<small class="editor-hint" id="duration-hint" hidden>Shorter video, faster transitions</small>
+</div>
+<div class="export-control">
+<label for="export-size">Export size</label>
+<select id="export-size" aria-label="Export resolution">
+<option value="2000" selected>Full · 2000 × 1500</option>
+<option value="1280">Compact · 1280 × 960</option>
+</select>
+</div>
+</section>
+</main>
+<footer class="site-footer"><a href="https://itskiosk.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></footer>
+<dialog id="instagram-browser-dialog" aria-labelledby="instagram-browser-heading" aria-describedby="instagram-browser-instructions">
+<span class="instagram-browser-icon" aria-hidden="true">↗</span>
+<h2 id="instagram-browser-heading">Open in your browser</h2>
+<p id="instagram-browser-instructions">Before adding photos, tap <strong aria-label="More options">⋯</strong> in Instagram and choose <strong>Open in external browser</strong>.</p>
+<p>Use Safari or Chrome to save your MOV.</p>
+<button type="button" id="continue-instagram" autofocus>Continue here</button>
+</dialog>
+<script src="quicktime.js"></script>
+<script src="editor.js"></script>
+</html>
